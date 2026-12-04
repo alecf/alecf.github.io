@@ -7,7 +7,7 @@ Everything lives in `index.html` (no build step). Screenshots live in `projects/
 ## Adding a project
 
 1. Copy one of the `<article class="proj">` blocks in `index.html` and paste it where you want it in the list (order on the page is the order in the file).
-2. Give it a new `id`. That's its shareable link: `alecf.github.io/#your-id`.
+2. Give it a new `id`. That's its shareable link: `alecf.com/#your-id`.
 3. Write whatever HTML you like inside it. A few things get picked up automatically:
    - the `<h3>` is the project's name on the map
    - the first plain `<p>` becomes its note on the map
@@ -33,7 +33,7 @@ Career stops, interests and footer links are near the top of the `<script>` in `
 
 ## Custom domain
 
-To serve this from a domain like `www.alecf.com`, add a `CNAME` file containing the domain and point the DNS at GitHub Pages. Project sites under `alecf.github.io/<repo>/` (thicket, dr-creep-in-zig) will move with it automatically.
+The site is served from `alecf.com` via the `CNAME` file, with DNS pointed at GitHub Pages. Project sites (thicket, dr-creep-in-zig) are served under `alecf.com/<repo>/` as well.
 
 ## Keeping projects current
 
