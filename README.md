@@ -2,7 +2,7 @@
 
 Alec's homepage: side projects first, then a topographic map of his career.
 
-Everything lives in `index.html` (no build step). Screenshots live in `projects/<project-id>/`.
+The homepage is hand-written HTML in `index.html`. Screenshots live in `projects/<project-id>/`. GitHub Pages builds the site with Jekyll, which adds the log (`/log/`) and its Atom feed (`/log/feed.xml`) and fills in the homepage's Log section. Open the built site, not the raw file: `index.html` now has front matter and a few Liquid tags. Because Jekyll runs the whole page through Liquid, any literal `{{` or `{%` you add (in project copy, a code sample or the script) must be wrapped in `{% raw %}…{% endraw %}`, or the Pages build fails and the site stops updating.
 
 ## Adding a project
 
@@ -26,6 +26,14 @@ Everything lives in `index.html` (no build step). Screenshots live in `projects/
    | `data-short` | a shorter name for the elevation profile |
 
 5. Drop screenshots in `projects/<id>/` and reference them with `<figure>`. Two images side by side: `<figure class="shots">`. Pixel art: add `class="pixels"` to the `<img>`.
+
+## Writing a log post
+
+1. Write it in Markdown in `_drafts/<slug>.md`, with a `title:` and a one-line `description:` in the front matter. Drafts are never published.
+2. To publish, move it to `_posts/YYYY-MM-DD-<slug>.md`. It goes live at `alecf.com/log/YYYY/<slug>/`, shows up in the feed, and the three newest posts appear in the homepage's Log section.
+3. Preview locally with `jekyll serve --drafts` (needs `gem install jekyll -v '~> 3.10' jekyll-feed kramdown-parser-gfm webrick`).
+
+Until the first post is in `_posts/`, the homepage hides the Log section, the Log nav link and the RSS footer link.
 
 ## Other content
 
