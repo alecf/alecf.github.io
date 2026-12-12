@@ -1,0 +1,24 @@
+# GitHub Pages builds this site with Jekyll. index.html is still hand-written
+# HTML; Jekyll only adds the log (posts in _posts/) and its Atom feed.
+title: Alec
+description: Side projects, notes on how they're built, and a map of a career.
+url: https://alecf.com
+author: Alec
+
+permalink: /log/:year/:title/
+plugins:
+  - jekyll-feed
+feed:
+  path: log/feed.xml
+
+exclude:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

@@ -1,0 +1,18 @@
+---
+layout: post
+title: Log
+---
+<p>Notes on what I'm building and how. Follow along with the <a href="/log/feed.xml">RSS feed</a>.</p>
+{% if site.posts.size > 0 %}
+<ul class="post-list">
+  {% for post in site.posts %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <a href="{{ post.url }}">{{ post.title | escape }}</a>
+    {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Nothing here yet.</p>
+{% endif %}
