@@ -37,6 +37,6 @@ The site is served from `alecf.com` via the `CNAME` file, with DNS pointed at Gi
 
 ## Keeping projects current
 
-The page is fully static: nothing is fetched in the browser. Every Monday, `.github/workflows/update-projects.yml` runs `survey.py --apply`, which updates each project's `data-updated`, `data-commits`, `data-release` and `data-released` from GitHub and pushes to `main`. Anything that needs judgment (new project sites, repos not on the page) goes in that run's summary in the Actions tab.
+The page is fully static: nothing is fetched in the browser. Every Monday, `.github/workflows/update-projects.yml` runs `survey.py --apply`, which updates each project's `data-updated`, `data-commits`, `data-release` and `data-released` from GitHub and opens a pull request against `main` (which requires PRs). Anything that needs judgment (new project sites, repos not on the page) goes in that run's summary in the Actions tab.
 
 For those, in Claude Code, `/update-projects` (in `.claude/skills/update-projects/`) checks every project against GitHub (last real commit, commit count, new sites and releases, repos not on the page yet) and updates `index.html`. The survey alone: `python3 .claude/skills/update-projects/survey.py`.
