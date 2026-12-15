@@ -50,3 +50,6 @@ jobs:
               --title "Refresh project dates, commit counts and releases" \
               --body-file survey.md
           fi
+          # Squash-merge it: --auto waits for any required checks; if none are
+          # required the PR is already mergeable and --auto errors, so merge directly.
+          gh pr merge "$branch" --squash --auto || gh pr merge "$branch" --squash
