@@ -1,9 +1,10 @@
 name: Update projects
 
 # Weekly: refresh each project's last-updated date, commit count and latest
-# release in index.html from GitHub, and open a pull request (main requires PRs). Copy,
-# links and new projects are left for /update-projects; this run's summary
-# lists them.
+# release in index.html from GitHub, and open a pull request (main requires PRs).
+# Copy, links and new projects are left for /update-projects; this run's
+# summary lists them. Needs Settings > Actions > General > "Allow GitHub
+# Actions to create and approve pull requests".
 on:
   schedule:
     - cron: "17 15 * * 1"  # Mondays, 15:17 UTC
@@ -38,12 +39,12 @@ jobs:
             echo "Nothing to update."
             exit 0
           fi
-          branch="update-projects/$(date -u +%Y-%m-%d)"
+          branch="update-projects/auto"  # fixed name: one reusable PR, never conflicting ones
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git commit -m "Refresh project dates, commit counts and releases" -- index.html
-          git push --force-with-lease origin "$branch"
+          git push --force origin "$branch"
           if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
             gh pr create --base main --head "$branch" \
               --title "Refresh project dates, commit counts and releases" \
