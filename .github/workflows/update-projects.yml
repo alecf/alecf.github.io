@@ -1,8 +1,9 @@
 name: Update projects
 
 # Weekly: refresh each project's last-updated date, commit count and latest
-# release in index.html from GitHub, and push to main. Copy, links and new
-# projects are left for /update-projects; this run's summary lists them.
+# release in index.html from GitHub, and open a pull request against main
+# (main requires changes to go through a PR). Copy, links and new projects
+# are left for /update-projects; this run's summary lists them.
 on:
   schedule:
     - cron: "17 15 * * 1"  # Mondays, 15:17 UTC
@@ -10,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: update-projects
@@ -28,13 +30,23 @@ jobs:
           python3 .claude/skills/update-projects/survey.py index.html --apply | tee survey.md
           cat survey.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Commit and push
+      - name: Commit and open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- index.html; then
             echo "Nothing to update."
             exit 0
           fi
+          branch=automation/update-projects
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
           git commit -m "Refresh project dates, commit counts and releases" -- index.html
-          git push
+          # Reuse one branch; a stale unmerged run is simply replaced.
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$branch" \
+              --title "Refresh project dates, commit counts and releases" \
+              --body-file survey.md
+          fi
