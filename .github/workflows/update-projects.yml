@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   update:
+    # The PR targets main, so only build it from main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -43,10 +45,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
           git commit -m "Refresh project dates, commit counts and releases" -- index.html
-          # Reuse one branch; a stale unmerged run is simply replaced.
+          # Reuse one branch; a stale unmerged run is simply replaced (the
+          # branch is bot-owned, so don't push manual fixes to it).
           git push --force origin "$branch"
           if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
             gh pr create --base main --head "$branch" \
               --title "Refresh project dates, commit counts and releases" \
-              --body-file survey.md
+              --body "$(head -c 60000 survey.md)"
           fi
