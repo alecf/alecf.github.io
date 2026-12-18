@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}Alec</title>
+{% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+{% feed_meta %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Same palette and type as index.html, cut down to a reading page. */
+:root {
+  --paper: #eef0e8; --sheet: #f8f8f3; --ink: #1d2721; --muted: #59655d; --rule: #c9cfc2;
+  --trail: #d8235f; --code-bg: #1d2721; --code-ink: #d9e6dc;
+  --font-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Spectral", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1613; --sheet: #141f1b; --ink: #e5ece6; --muted: #93a49a; --rule: #2a3a33;
+    --trail: #ff4f8b; --code-bg: #08100d; --code-ink: #cfe0d4;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.65 var(--font-body); }
+a { color: inherit; text-decoration-color: var(--trail); text-underline-offset: 3px; }
+a:hover { color: var(--trail); }
+:focus-visible { outline: 2px solid var(--trail); outline-offset: 2px; }
+.wrap {
+  max-width: 720px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.topbar { padding-block: 14px; display: flex; gap: 16px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.wordmark { font: 800 1.5rem/1 var(--font-display); letter-spacing: 0.04em; text-decoration: none; text-transform: uppercase; }
+.topbar nav { display: flex; gap: 18px; }
+.topbar nav a { font: 500 0.78rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none; color: var(--muted); }
+.topbar nav a:hover { color: var(--trail); }
+article { padding-block: 32px 48px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1; text-wrap: balance; letter-spacing: 0.01em; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); text-transform: uppercase; margin: 0 0 8px; }
+h2 { font-size: 1.9rem; text-transform: uppercase; margin: 2em 0 0.4em; }
+h3 { font-size: 1.4rem; margin: 1.6em 0 0.4em; }
+.meta { font: 400 0.78rem/1.5 var(--font-mono); color: var(--muted); margin: 0 0 28px; }
+blockquote { margin: 1.2em 0; padding-left: 16px; border-left: 3px solid var(--trail); color: var(--muted); }
+code { font: 400 0.86em var(--font-mono); }
+pre { background: var(--code-bg); color: var(--code-ink); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font: 400 0.82rem/1.55 var(--font-mono); }
+pre code { font-size: inherit; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.post-list { list-style: none; padding: 0; margin: 0; }
+.post-list li { padding-block: 14px; border-top: 1px solid var(--rule); }
+.post-list time { display: block; font: 400 0.74rem/1.4 var(--font-mono); color: var(--muted); }
+.post-list p { margin: 4px 0 0; color: var(--muted); }
+footer { border-top: 1px solid var(--rule); padding-block: 20px 40px; font: 500 0.8rem/1.4 var(--font-mono); color: var(--muted); }
+footer a { margin-right: 16px; }
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="wordmark" href="/">Alec</a>
+  <nav aria-label="Site">
+    <a href="/#projects">Projects</a>
+    <a href="/log/">Log</a>
+    <a href="/log/feed.xml">RSS</a>
+  </nav>
+</header>
+<main class="wrap">
+  <article>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.collection == "posts" %}<p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>{% endif %}
+    {{ content }}
+  </article>
+</main>
+<footer>
+  <div class="wrap"><a href="/">Home</a><a href="/log/">All posts</a><a href="/log/feed.xml">RSS</a></div>
+</footer>
+</body>
+</html>

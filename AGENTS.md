@@ -1,6 +1,6 @@
 # Agent rules
 
-Static personal homepage (`index.html`) served by GitHub Pages. Project cards are refreshed with the `/update-projects` skill and the weekly `update-projects` workflow.
+Personal homepage (`index.html`) served by GitHub Pages, which builds it with Jekyll for the log (`_posts/`, feed at `/log/feed.xml`). `index.html` has front matter, so Liquid runs over all of it: wrap any literal `{{` or `{%` you add in `{% raw %}…{% endraw %}`. Project cards are refreshed with the `/update-projects` skill and the weekly `update-projects` workflow.
 
 ## Code review before every pull request
 
